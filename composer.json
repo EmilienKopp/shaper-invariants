@@ -1,0 +1,63 @@
+{
+  "name": "splitstack/shaper-invariants",
+  "description": "Bridge between splitstack/shaper and splitstack/invariants: enforce #[Shape] declarations as runtime invariants, and property-test faked data against a domain model's own invariants.",
+  "type": "library",
+  "license": "MIT",
+  "keywords": [
+    "invariants",
+    "shaper",
+    "faker",
+    "property-testing",
+    "dto",
+    "domain"
+  ],
+  "authors": [
+    {
+      "name": "EmilienKopp",
+      "email": "emilien.kopp@gmail.com"
+    }
+  ],
+  "require": {
+    "php": "^8.4",
+    "splitstack/shaper": "*",
+    "splitstack/invariants": "*"
+  },
+  "require-dev": {
+    "pestphp/pest": "^3.0",
+    "phpstan/phpstan": "^2.2",
+    "laravel/pint": "^1.30"
+  },
+  "repositories": [
+    {
+      "type": "path",
+      "url": "../shaper"
+    },
+    {
+      "type": "path",
+      "url": "../invariants"
+    }
+  ],
+  "autoload": {
+    "psr-4": {
+      "Splitstack\\ShaperInvariants\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Splitstack\\ShaperInvariants\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "lint": "vendor/bin/pint --parallel",
+    "type": "vendor/bin/phpstan analyse --memory-limit=2G",
+    "test": "vendor/bin/pest --colors=always"
+  },
+  "config": {
+    "sort-packages": true,
+    "allow-plugins": {
+      "pestphp/pest-plugin": true
+    }
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true
+}
